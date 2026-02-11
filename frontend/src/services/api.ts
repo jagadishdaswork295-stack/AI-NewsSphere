@@ -1,4 +1,4 @@
-const BASE_URL = "http://localhost:5000/api";
+const BASE_URL = "https://ai-newssphere.onrender.com";
 
 export async function fetchLatestNews() {
   await fetch(`${BASE_URL}/fetch-news`, {
