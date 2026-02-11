@@ -1,0 +1,496 @@
+/* =========================
+   PAGE
+========================= */
+
+.page {
+  min-height: auto;
+}
+
+
+.hero {
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 140px 24px 180px;
+  position: relative;
+  overflow: hidden;
+  color: #f9fafb;
+  margin: 0;
+  max-width: none;
+}
+
+.hero.container {
+  max-width: none;
+  padding: 140px 24px 180px;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    #020617 0%,
+    #0f172a 25%,
+    #1e1b4b 50%,
+    #0f172a 75%,
+    #020617 100%
+  );
+  background-size: 400% 400%;
+  animation: heroGradient 20s ease infinite;
+  z-index: -2;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(2, 6, 23, 0.8),
+    rgba(2, 6, 23, 1)
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes heroGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.hero-ai {
+  color: #38bdf8;
+}
+
+.hero-news {
+  color: #a855f7;
+}
+
+.hero-subtitle {
+  max-width: 680px;
+  margin: 0 auto;
+  color: #9ca3af;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.7;
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+.hero-buttons {
+  margin-top: 48px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  z-index: 1;
+}
+
+.hero-meta-group {
+  margin-top: 48px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  z-index: 1;
+}
+
+.hero-meta,
+.hero-count {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn {
+  padding: 14px 26px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  color: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.3);
+}
+
+.btn.primary:hover:not(:disabled) {
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.4);
+}
+
+.btn.secondary {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.25);
+}
+
+.btn.secondary:hover:not(:disabled) {
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.35);
+}
+
+.btn.filter-apply {
+  background: rgba(37, 99, 235, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  height: 48px;
+  padding: 0 24px;
+  font-weight: 600;
+}
+
+.btn.filter-apply:hover:not(:disabled) {
+  background: rgba(37, 99, 235, 0.9);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.btn.filter-reset {
+  background: rgba(55, 65, 81, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  height: 48px;
+  padding: 0 24px;
+  font-weight: 500;
+}
+
+.btn.filter-reset:hover:not(:disabled) {
+  background: rgba(55, 65, 81, 0.85);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn.page-btn {
+  background: #1f2937;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.filters {
+  margin-top: 120px;
+  margin-bottom: 64px;
+  background: rgba(17, 24, 39, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: none;
+  border-radius: 24px;
+  padding: 24px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2),
+    0 4px 16px rgba(56, 189, 248, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 10;
+}
+
+.filters:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25),
+    0 6px 20px rgba(56, 189, 248, 0.12);
+}
+
+.filter-input {
+  flex: 2;
+  min-width: 240px;
+  padding: 14px 18px;
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  height: 48px;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(2, 6, 23, 0.85);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+.filter-input::placeholder {
+  color: #6b7280;
+}
+
+.filter-select {
+  padding: 14px 18px;
+  min-width: 160px;
+  background: rgba(2, 6, 23, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 48px;
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(2, 6, 23, 0.85);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+/* =========================
+   DIVIDER
+========================= */
+
+.section-divider {
+  width: 100%;
+  max-width: 1200px;
+  height: 1px;
+  margin: 48px auto 64px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(148, 163, 184, 0.25),
+    transparent
+  );
+
+  opacity: 0;
+  animation: dividerFadeIn 0.8s ease-out forwards;
+  animation-delay: 0.3s;
+}
+
+.section-divider:hover {
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
+}
+
+@keyframes dividerFadeIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* =========================
+   NEWS GRID
+========================= */
+
+.news-grid {
+  margin-top: 0;
+  padding-bottom: 120px;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+/* =========================
+   PAGINATION (IMPROVED)
+========================= */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  padding: 60px 0 90px;
+  margin-top: 48px;
+}
+
+/* Buttons */
+.pagination-btn {
+  min-width: 120px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(17, 24, 39, 0.75);
+  color: #e5e7eb;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+/* Hover */
+.pagination-btn:hover:not(:disabled) {
+  background: rgba(31, 41, 55, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Active click */
+.pagination-btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* Disabled */
+.pagination-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Directional accent */
+.pagination-btn.next {
+  background: linear-gradient(
+    135deg,
+    rgba(56, 189, 248, 0.18),
+    rgba(99, 102, 241, 0.18)
+  );
+}
+
+.pagination-btn.prev {
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.18),
+    rgba(236, 72, 153, 0.18)
+  );
+}
+
+/* Page indicator */
+.page-indicator {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+
+/* =========================
+   LOADING OVERLAY
+========================= */
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #e5e7eb;
+  z-index: 50;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 70vh;
+    padding: 100px 24px 140px;
+  }
+
+  .hero.container {
+    padding: 100px 24px 140px;
+  }
+
+  .hero-buttons {
+    margin-top: 36px;
+    gap: 12px;
+  }
+
+  .hero-meta-group {
+    margin-top: 36px;
+    gap: 12px;
+    flex-direction: column;
+  }
+
+  .filters {
+    margin-top: 80px;
+    padding: 20px 20px;
+    gap: 12px;
+    border-radius: 20px;
+  }
+
+  .filter-input,
+  .filter-select {
+    min-width: 100%;
+    flex: 1;
+  }
+
+  .btn.filter-apply,
+  .btn.filter-reset {
+    flex: 1;
+    min-width: calc(50% - 6px);
+  }
+
+  .news-grid {
+    padding-bottom: 80px;
+  }
+
+  .pagination {
+    margin-top: 32px;
+    padding: 48px 0 60px;
+  }
+}
+
+/* =========================
+   ACCESSIBILITY (REDUCED MOTION)
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .section-divider,
+  .page-indicator {
+    animation: none;
+  }
+
+  .btn {
+    transition: none;
+  }
+}

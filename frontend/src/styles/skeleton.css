@@ -1,0 +1,68 @@
+.skeleton-card {
+  background: rgba(17, 24, 39, 0.6);
+  border-radius: 20px;
+  padding: 24px;
+  min-height: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.08) 37%,
+    transparent 63%
+  );
+  animation: shimmer 1.6s infinite;
+}
+
+.skeleton-title {
+  height: 18px;
+  width: 80%;
+  background: #1f2937;
+  border-radius: 8px;
+}
+
+.skeleton-line {
+  height: 12px;
+  width: 100%;
+  background: #1f2937;
+  border-radius: 6px;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+.skeleton-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.skeleton-pill {
+  height: 20px;
+  width: 60px;
+  background: #1f2937;
+  border-radius: 999px;
+}
+
+.skeleton-footer {
+  height: 12px;
+  width: 40%;
+  background: #1f2937;
+  border-radius: 6px;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

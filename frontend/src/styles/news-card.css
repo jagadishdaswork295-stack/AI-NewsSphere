@@ -1,0 +1,196 @@
+/* =========================
+   CARD CONTAINER
+========================= */
+
+.news-card {
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  min-height: 340px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  position: relative;
+  overflow: hidden;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+}
+
+.news-card:hover {
+  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg)
+    translateY(-6px);
+   box-shadow:
+    0 18px 40px rgba(56, 189, 248, 0.25),
+    0 30px 80px rgba(168, 85, 247, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* =========================
+   LOADING LINE ANIMATION
+========================= */
+
+.news-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #60a5fa,
+    #a855f7,
+    transparent
+  );
+  opacity: 0;
+}
+
+.news-card:hover::after {
+  opacity: 1;
+  animation: loadingLine 1.2s ease infinite;
+}
+
+@keyframes loadingLine {
+  from {
+    left: -100%;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.news-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  color: #f9fafb;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+/* =========================
+   SUMMARY
+========================= */
+
+.news-summary {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  line-height: 1.6;
+  flex-grow: 1;
+
+  /* clamp text */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.news-card:hover .news-title {
+  color: #22d3ee;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.5),
+    0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+.news-card:hover .news-summary {
+  color: #d1d5db;
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.25);
+}
+
+/* =========================
+   TAGS
+========================= */
+
+.news-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* SENTIMENT BADGES */
+.sentiment {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.sentiment.positive {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+.sentiment.negative {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.sentiment.neutral {
+  background: rgba(156, 163, 175, 0.15);
+  color: #9ca3af;
+}
+
+/* IMPACT TAGS */
+.impact-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.news-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.news-source {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.read-link {
+  font-size: 0.85rem;
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+.read-link:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .news-card:hover {
+    transform: none;
+  }
+
+  .news-card:hover::after {
+    animation: none;
+  }
+
+  .news-title,
+  .news-summary {
+    transition: none;
+  }
+}

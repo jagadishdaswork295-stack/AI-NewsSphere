@@ -1,0 +1,167 @@
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  margin-top: 80px;
+  padding: 60px 0 40px;
+  position: relative;
+  animation: footerFadeIn 0.8s ease-out;
+}
+
+@keyframes footerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Top divider */
+.footer-divider {
+  height: 1px;
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(168, 85, 247, 0.3),
+    rgba(56, 189, 248, 0.3),
+    transparent
+  );
+}
+
+/* Content wrapper */
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 40px 32px;
+  background: rgba(17, 24, 39, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+}
+
+/* Left section - Brand */
+.footer-left {
+  flex: 1;
+  max-width: 400px;
+}
+
+.footer-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.footer-ai {
+  color: #38bdf8;
+}
+
+.footer-news {
+  color: #a855f7;
+}
+
+.footer-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #9ca3af;
+}
+
+/* Right section - Navigation */
+.footer-right {
+  flex-shrink: 0;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.footer-link {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.footer-link:hover {
+  color: #e5e7eb;
+}
+
+.footer-link::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, #38bdf8, #a855f7);
+  transition: width 0.3s ease;
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* Bottom section */
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 32px;
+}
+
+.footer-bottom-divider {
+  height: 1px;
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(148, 163, 184, 0.2),
+    transparent
+  );
+}
+
+.footer-copyright {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .footer {
+    margin-top: 60px;
+    padding: 48px 0 32px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .footer-left {
+    max-width: 100%;
+  }
+
+  .footer-nav {
+    gap: 24px;
+  }
+
+  .footer-bottom {
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+}
