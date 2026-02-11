@@ -7,7 +7,6 @@ type Props = {
   sentiment: string;
   impactTags: string[];
   source: string;
-  date: string;
   url: string;
 };
 
