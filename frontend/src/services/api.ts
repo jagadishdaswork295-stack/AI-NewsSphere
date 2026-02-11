@@ -1,9 +1,15 @@
 const BASE_URL = "https://ai-newssphere.onrender.com";
 
 export async function fetchLatestNews() {
-  await fetch(`${BASE_URL}/fetch-news`, {
+  const res = await fetch(`${BASE_URL}/api/fetch-news`, {
     method: "POST",
   });
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch latest news");
+  }
+
+  return res.json();
 }
 
 export async function fetchArticles(params?: {
@@ -16,7 +22,7 @@ export async function fetchArticles(params?: {
   const query = new URLSearchParams(params as any).toString();
 
   const res = await fetch(
-    `http://localhost:5000/api/articles?${query}`
+    `${BASE_URL}/api/articles?${query}`
   );
 
   if (!res.ok) {
@@ -27,7 +33,7 @@ export async function fetchArticles(params?: {
 }
 
 export async function generatePDF() {
-  const res = await fetch("http://localhost:5000/api/generate-pdf");
+  const res = await fetch(`${BASE_URL}/api/generate-pdf`);
 
   if (!res.ok) {
     throw new Error("Failed to generate PDF");
@@ -43,4 +49,3 @@ export async function generatePDF() {
 
   window.URL.revokeObjectURL(url);
 }
-
