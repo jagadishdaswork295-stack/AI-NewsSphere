@@ -17,7 +17,6 @@ export default function NewsCard({
   sentiment,
   impactTags,
   source,
-  date,
   url,
 }: Props) {
   return (
